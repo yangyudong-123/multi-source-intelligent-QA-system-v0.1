@@ -1,0 +1,4 @@
+{"id": "sql_001", "question": "华南的销售量是多少？", "gold_tables": ["fact_order", "dim_region"], "gold_result": [{"total_sales_quantity": 132}], "tolerance": 0, "note": "与线上一致用例"}
+{"id": "sql_002", "question": "华南地区销售量", "gold_tables": ["fact_order", "dim_region"], "gold_result": [{"total_sales_quantity": 132}], "tolerance": 0}
+{"id": "sql_003", "question": "各区域的销售额是多少？", "gold_tables": [], "gold_result": null, "note": "仅检查能否执行，不校验精确结果"}
+{"id": "sql_004", "question": "订单总金额", "gold_tables": ["fact_order"], "gold_result": null, "note": "按实际库填充 gold_result 后可开启严格 EX 评测"}

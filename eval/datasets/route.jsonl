@@ -1,0 +1,14 @@
+{"id": "route_001", "question": "华南地区的销售量是多少？", "gold_target": "wenshu", "difficulty": "easy", "note": "纯业务统计"}
+{"id": "route_002", "question": "2024年各区域销售额排名", "gold_target": "wenshu", "difficulty": "easy"}
+{"id": "route_003", "question": "订单量最多的商品有哪些？", "gold_target": "wenshu", "difficulty": "easy"}
+{"id": "route_004", "question": "高斯重建用的损失函数是什么？", "gold_target": "paper_rag", "difficulty": "easy", "note": "文章内容"}
+{"id": "route_005", "question": "这篇文章的实验结论是什么？", "gold_target": "paper_rag", "difficulty": "easy"}
+{"id": "route_006", "question": "NeRF 方法的渲染流程是怎样的？", "gold_target": "paper_rag", "difficulty": "medium"}
+{"id": "route_007", "question": "高斯重建相关的订单总金额是多少？", "gold_target": "wenshu", "difficulty": "hard", "note": "跨界歧义，主意图查数"}
+{"id": "route_008", "question": "客户复购率怎么算？", "gold_target": "wenshu", "difficulty": "medium"}
+{"id": "route_009", "question": "Transformer 自注意力机制的原理", "gold_target": "paper_rag", "difficulty": "easy"}
+{"id": "route_010", "question": "上个月新增用户数", "gold_target": "wenshu", "difficulty": "easy"}
+{"id": "route_011", "question": "你好", "gold_target": "general_chat", "difficulty": "easy"}
+{"id": "route_012", "question": "你能做什么？", "gold_target": "general_chat", "difficulty": "easy"}
+{"id": "route_013", "question": "谢谢", "gold_target": "general_chat", "difficulty": "easy"}
+{"id": "route_014", "question": "高斯那个有多少？", "gold_target": "paper_rag", "expect_clarify": true, "difficulty": "hard", "note": "跨界歧义，应澄清"}

@@ -1,0 +1,10 @@
+# Schema Linking / SQL 校验配置（可调参）
+schema_linking:
+  min_confidence: 0.5
+  max_retry_linking: 1
+  max_retry_sql: 2
+
+sql_validation:
+  dialect: mysql
+  block_write_operations: true
+  require_fact_for_measures: true

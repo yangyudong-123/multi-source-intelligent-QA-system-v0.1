@@ -1,0 +1,67 @@
+# =============================================================================
+# GitHub 上传忽略规则 — 多源智能问答系统
+# =============================================================================
+
+# ----- 密钥与环境（只提交 .env.example） -----
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ----- Python 解释器与缓存 -----
+**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+ENV/
+Multi-source_System_env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# ----- 前端（依赖与构建产物） -----
+front/node_modules/
+front/dist/
+front/.vite/
+
+# ----- 日志 -----
+logs/*
+!logs/.gitkeep
+apps/paper_rag/logs/
+*.log
+
+# ----- IDE / 操作系统 -----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# ----- 运行时数据 / 隐私（勿提交真实用户问题与路由反馈） -----
+router/router_error_info/records.json
+
+# ----- 评测报告（本地运行生成；保留目录见 .gitkeep） -----
+eval/reports/*
+!eval/reports/.gitkeep
+
+# ----- 本地模型权重（BGE 等，体积大，用 download_bge / 环境变量路径） -----
+models/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+
+# ----- 论文导入临时产物（若放在仓库内） -----
+**/mineru_output/
+**/import_cache/
+
+# ----- 可选：本地测试 PDF（公开样例可用 ! 单独放行） -----
+*.pdf

@@ -1,0 +1,237 @@
+# 增强元数据：Schema Linking 会读取 applicable_scenarios / not_applicable_scenarios 等字段
+tables:
+  - name: dim_region
+    role: dim
+    business_name: 地区维度表
+    business_domain: 主数据域
+    data_granularity: 地区粒度
+    is_authoritative: true
+    is_deprecated: false
+    synonyms: [地区表, 区域维度]
+    related_tables: [fact_order]
+    applicable_scenarios:
+      - 按省份、大区、国家维度分析
+    not_applicable_scenarios:
+      - 订单金额、销量等指标统计（应使用 fact_order）
+    description: 地区维度表，用于描述订单发生的地理区域信息。
+    columns:
+      - name: region_id
+        role: primary_key
+        description: 地区唯一标识。
+        alias: [地区ID, 区域ID]
+        sync: false
+
+      - name: province
+        role: dimension
+        description: 订单所属的省份名称。
+        alias: [省份, 省, 所在省份]
+        sync: true
+
+      - name: region_name
+        role: dimension
+        description: 订单所属的大区名称，如华东、华南等。
+        alias: [地区, 区域, 大区]
+        sync: true
+
+      - name: country
+        role: dimension
+        description: 地区所属国家名称。
+        alias: [国家, 国家名称]
+        sync: true
+
+  - name: dim_customer
+    role: dim
+    business_name: 客户维度表
+    business_domain: 客户域
+    data_granularity: 客户粒度
+    is_authoritative: true
+    is_deprecated: false
+    synonyms: [用户表, 客户信息表]
+    related_tables: [fact_order]
+    applicable_scenarios:
+      - 客户属性、会员等级、性别分析
+    not_applicable_scenarios:
+      - 销售额、GMV 汇总（应使用 fact_order）
+    description: 客户维度表，描述下单客户的基本属性。
+    columns:
+      - name: customer_id
+        role: primary_key
+        description: 客户唯一标识。
+        alias: [客户ID, 用户ID]
+        sync: false
+
+      - name: customer_name
+        role: dimension
+        description: 客户名称。
+        alias: [客户名称, 用户名称]
+        sync: true
+
+      - name: gender
+        role: dimension
+        description: 客户性别。
+        alias: [性别]
+        sync: true
+
+      - name: member_level
+        role: dimension
+        description: 客户会员等级。
+        alias: [会员等级, 用户等级]
+        sync: true
+
+  - name: dim_product
+    role: dim
+    business_name: 商品维度表
+    business_domain: 商品域
+    data_granularity: 商品粒度
+    is_authoritative: true
+    is_deprecated: false
+    synonyms: [产品表, SKU表]
+    related_tables: [fact_order]
+    applicable_scenarios:
+      - 品牌、品类、商品名称分析
+    not_applicable_scenarios:
+      - 订单金额汇总（应使用 fact_order）
+    description: 商品维度表，描述商品的基本属性信息。
+    columns:
+      - name: product_id
+        role: primary_key
+        description: 商品唯一标识。
+        alias: [商品ID, 产品ID]
+        sync: false
+
+      - name: product_name
+        role: dimension
+        description: 商品名称。
+        alias: [商品名称, 产品名称]
+        sync: true
+
+      - name: category
+        role: dimension
+        description: 商品所属品类。
+        alias: [商品类别, 品类, 分类]
+        sync: true
+
+      - name: brand
+        role: dimension
+        description: 商品品牌名称。
+        alias: [品牌, 品牌名称]
+        sync: true
+
+  - name: dim_date
+    role: dim
+    business_name: 时间维度表
+    business_domain: 时间域
+    data_granularity: 日粒度
+    is_authoritative: true
+    is_deprecated: false
+    synonyms: [日期表, 时间维度]
+    related_tables: [fact_order]
+    applicable_scenarios:
+      - 按年、季、月、日趋势分析
+    not_applicable_scenarios:
+      - 不含时间过滤的交易指标（仍需 fact_order 提供度量）
+    description: 时间维度表，用于多时间粒度分析。
+    columns:
+      - name: date_id
+        role: primary_key
+        description: 日期唯一标识，格式 yyyyMMdd。
+        alias: [日期ID, 日期]
+        sync: false
+
+      - name: year
+        role: dimension
+        description: 年份。
+        alias: [年, 年份]
+        sync: false
+
+      - name: quarter
+        role: dimension
+        description: 季度。
+        alias: [季度]
+        sync: true
+
+      - name: month
+        role: dimension
+        description: 月份。
+        alias: [月, 月份]
+        sync: false
+
+      - name: day
+        role: dimension
+        description: 日。
+        alias: [日, 天]
+        sync: false
+
+  - name: fact_order
+    role: fact
+    business_name: 订单事实表
+    business_domain: 交易域
+    data_granularity: 订单粒度
+    is_authoritative: true
+    is_deprecated: false
+    synonyms: [订单表, 销售事实表, 成交表]
+    related_tables: [dim_region, dim_customer, dim_product, dim_date]
+    applicable_scenarios:
+      - 销售额、GMV、订单量、销量、订单金额统计
+      - 与各维度表 JOIN 做多维分析
+    not_applicable_scenarios:
+      - 纯客户静态属性查询（无订单指标时用 dim_customer）
+      - 纯地区字典查询（无订单指标时用 dim_region）
+    description: 订单事实表，记录订单数量和金额等核心指标。业务指标的权威数据源。
+    columns:
+      - name: order_id
+        role: primary_key
+        description: 订单唯一标识。
+        alias: [订单ID]
+        sync: false
+
+      - name: customer_id
+        role: foreign_key
+        description: 关联客户维度的外键。
+        alias: [客户ID, 用户ID]
+        sync: false
+
+      - name: product_id
+        role: foreign_key
+        description: 关联商品维度的外键。
+        alias: [商品ID, 产品ID]
+        sync: false
+
+      - name: date_id
+        role: foreign_key
+        description: 关联时间维度的外键。
+        alias: [日期, 下单日期]
+        sync: false
+
+      - name: region_id
+        role: foreign_key
+        description: 关联地区维度的外键。
+        alias: [地区ID, 区域ID]
+        sync: false
+
+      - name: order_quantity
+        role: measure
+        description: 订单中商品的购买数量。
+        alias: [销量, 购买数量, 件数]
+        sync: false
+
+      - name: order_amount
+        role: measure
+        description: 订单金额。
+        alias: [销售额, 订单金额, 收入]
+        sync: false
+
+metrics:
+  - name: GMV
+    description: 全称Gross Merchandise Value，表示所有订单的成交金额总和。
+    relevant_columns:
+      - fact_order.order_amount
+    alias: [成交总额, 订单总额, 销售额]
+    authoritative_table: fact_order
+  - name: AOV
+    description: 全称Average Order Value，表示所有订单的成交金额平均值。
+    relevant_columns:
+      - fact_order.order_amount
+      - fact_order.order_quantity
+    alias: [平均单价, 平均订单金额]
+    authoritative_table: fact_order

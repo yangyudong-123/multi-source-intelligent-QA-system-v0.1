@@ -1,0 +1,3 @@
+{"id": "e2e_001", "question": "华南的销售量是多少？", "gold_target": "wenshu", "gold_result": [{"total_sales_quantity": 132}], "tolerance": 0}
+{"id": "e2e_002", "question": "高斯重建的损失函数是什么？", "gold_target": "paper_rag", "answer_keywords": []}
+{"id": "e2e_003", "question": "各区域销售额", "gold_target": "wenshu", "gold_result": null}

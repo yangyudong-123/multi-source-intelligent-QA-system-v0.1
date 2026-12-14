@@ -1,0 +1,4 @@
+{"id": "rag_001", "question": "高斯重建的方法原理是什么？", "min_chunks": 1, "answer_keywords": [], "note": "按库中文章调整 keywords"}
+{"id": "rag_002", "question": "文章中使用了哪些评价指标？", "min_chunks": 1, "answer_keywords": []}
+{"id": "rag_003", "question": "实验部分得出了什么结论？", "min_chunks": 1, "answer_keywords": []}
+{"id": "rag_004", "question": "NeRF 和传统体渲染有什么区别？", "paper_id": "", "min_chunks": 1, "answer_keywords": []}
